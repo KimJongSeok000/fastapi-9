@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+
+# 환경 변수 (비밀번호, 비밀 키) : .env.example 만 올린다
+.env
+.env.prod
+
+# 테스트, 실습 중 생성되는 파일
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
