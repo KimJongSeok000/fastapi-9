@@ -8,19 +8,20 @@
 
 from fastapi import FastAPI
 
+from todo import todo_router # todos 폴더 기준실행 -> 동일 경로에 todo.py
+
+# api.py : FastAPI 앱 생성 + 경로별 라우터를 등록하는 시작파일
+# todo.py : todo 관련 라우트 파일
+# xxx.py
+# zzz.py
+
 app = FastAPI()
 
-# list dict
-# db 대용 변수로 활용
-todo_list = [
-    {"id":1, "item":"환경구축"},
-    {"id":2, "item":"todos api 생성"}
-    ]
+app.include_router(todo_router) # todo 라우터를 등록
+
+# app.include_router(todo_router, prefix="/api", tags=["todo"])
+# 127.0.0.1:8000/api/todo
 
 @app.get("/")
 def welcome() -> dict:
     return {"message":"todo app"}
-
-@app.get("/todo")
-def retrieve_todos() -> dict:
-    return {"todos":todo_list}
