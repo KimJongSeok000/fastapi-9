@@ -234,7 +234,8 @@ def get_menus(
                         # all() 내부의 값이 모두 True면 -> 결과 True
                         # all([True, True, True]) -> True
                         # all([True, True, False]) -> False
-                        # all([]) -> True, bool([])은 False지만 all([])은 내부에 False가 없는 빈값이므로 True
+                        # all([]) -> True
+                        # bool([])은 False지만 all([])은 내부에 순환할 것이 없으므로 True, 단 all([[]])는 빈 배열을 False로 본다.
     result = [menu["name"] for menu in menus if all(tag in menu["tags"] for tag in menu_tag)]
 
     return {"menus":result}
