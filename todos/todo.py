@@ -53,7 +53,7 @@ def update_todo(todo_data:TodoItem, todo_id:int) -> dict:
     for todo in todo_list:
         if todo.id == todo_id:
             todo.item = todo_data.item
-            return {"message":"todo 저장 성공"}
+            return {"message":"todo 업데이트 성공"}
     return {"massage":"업데이트실패, 존재하지 않는 ID입니다."}
 
 # 삭제 (delete)

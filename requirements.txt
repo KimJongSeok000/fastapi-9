@@ -1,3 +1,7 @@
 # 1장 : FastAPI 기본 (uvicorn, jinja2, python multipart, httpx 포합)
 
 fastapi[standard]==0.162.7
+
+# API 호출 client 역할
+requests==2.34.2
+# pip install -r requirements.txt
