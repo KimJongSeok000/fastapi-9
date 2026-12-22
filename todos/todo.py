@@ -2,8 +2,8 @@
 # todo 라우트 모음
 # APIRouter : 경로를 기능별 파일로 구분해서 등록하기 위한 객체
 
-from fastapi import APIRouter, Path
-from model import Todo, TodoItem
+from fastapi import APIRouter, Path, status
+from model import Todo, TodoItem, TodoItems, TodoSingleItem, Message
 from typing import Annotated
 
 todo_router = APIRouter()
@@ -19,23 +19,49 @@ todo_list = [
 
 # 전체조회 : GET /todo
 # return : todo 전체 목록
-@todo_router.get("/todo")
-def retrieve_todos() -> dict:
+@todo_router.get("/todo", response_model=TodoItems)
+def retrieve_todos() -> dict:   # 응답모델과 응답데이터가 모양이 다를때(걸러주기 용도)
     return {"todos":todo_list}
+# response_model=TodoItems  반환(응답)하는 데이터를 Todoitems 모양으로 한번 걸러서 응답
+# todo_list에는 Todo 저장상태. Todo(id,item) -> 응답 Todoitems 모양으로 TodoItem(item) 값만 응답
+
+# 응답 모델을 함수의 반환 타입으로 작성 가능
+# def retrieve_todos_model() -> TodoItems:
+
+# response_model 옵션
+#  - response_model_exclude={"id"}      : 특정 필드 빼기
+#  - response_model_exclude_unset=True  : 직접 값을 넣어서 세팅하지 않은 필드는 제외
+
+@todo_router.get("/todo/model", response_model=TodoItems)
+def retrieve_todos_model() -> TodoItems:    # 응답하려는 데이터와 응답하려는 모양(객체)이 같을 때
+
+    # TodoItems(todos : list[Todoitem])
+    # todo_list : list[Todo]
+    #    Todo       ->   TodoItem
+    # (id, item)          (item)
+    items = [TodoItem(item=todo.item) for todo in todo_list]
+    return TodoItems(todos=items)
 
 # 단건조회 : GET /todo/1
 # 식별자 기준으로 조회
-@todo_router.get("/todo/{todo_id}")
+# @todo_router.get("/todo/{todo_id}", response_model=Todo, response_model_exclude={"id"})
+# @todo_router.get("/todo/{todo_id}", response_model=Todo)
+@todo_router.get("/todo/{todo_id}", response_model=TodoSingleItem | Message)
 def get_todo(todo_id: Annotated[int, Path(title="todo 조회시 식별자 id")]) -> dict:
     # todo_id와 같은 id를 가진 todo return
     for todo in todo_list:
         if todo.id == todo_id:      # model 객체 타입인 경우
         # if todo["id"] == todo_id: # dict 타입인 경우
+            # return {"todo":todo}
+            # return todo     # Todo 모양 그대로 return. response_model의 형식 그대로.
             return {"todo":todo}
+    # 1) raise HTTPException... -> FastAPI HTTP 응답
+    # 2) return JSONResponse(직접 만들어서) -> FastAPI 응답으로 전송해줌
+    # 3) 여러 모델을 후보로 등록
     return {"message":"일치하는 todo가 없습니다"}
 
-
-@todo_router.post("/todo")
+# 생성 성공 후 응답 -> 상태코드 201 Created
+@todo_router.post("/todo", status_code=status.HTTP_201_CREATED)
 # def add_todo(todo:dict) -> dict:
 def add_todo(todo:Todo) -> dict: # Todo 객체 기준 검증  id(int) item(str)   <- 요청 HTTP body json 포멧
     todo_list.append(todo)
