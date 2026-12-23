@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>jinja01.html</h1>
+
+    <p>이름 {{name}}</p>
+    <p>{{age}}</p>
+    <p>{{price}}, {{price + 5000}}</p>
+    <p>{{message}}</p>
+    <p>{{html_text}}</p>
+    <p>{{html_text | safe}}</p>
+
+    <p>{{fruits}}</p>
+    <p>{{fruits[0]}}</p>
+    <p>{{fruits[1]}}</p>
+    <p>{{user}}</p>
+    <p>{{user.id}}</p>
+    <p>{{user.name}}</p>
+    <p>{{empty}}</p>
+    <p>{{now}}</p>
+    <p>{{now.strftime("%Y-%m-%d #H:%M")}}</p>
+
+    <h2> 필터 </h2>
+    <p>upper {{message | upper}}</p>
+    <p>title {{message | title}}</p>
+    <p>capitalize {{message | capitalize}}</p>
+    <p>join {{fruits | join(",")}}</p>
+    <p>sort {{fruits | sort | join(" ")}}</p>
+    <p>replace {{message | replace("jinja", "view")}}</p>
+    <p>round {{price | round(1)}}</p>
+    <p>int {{price | int}}</p>
+    <p>format {{"{:,}원".format(price | int)}}</p>
+    <p>truncate {{message | truncate(5)}}</p>
+    <p>default {{ empty | default("값이 없음", true)}}</p>
+    <p>{{message | replace("jinja", "view") | upper}}</p>
+
+    {# jinja template 주석 주주석 주석#}
+    <!-- html 주석 주주석 주석-->
+</body>
+</html>
