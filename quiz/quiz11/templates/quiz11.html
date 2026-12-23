@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>퀴즈11 Jinja 기본 문법</title>
+    <style>
+        .soldout { color: red; }
+        table, td, th { border: 1px solid #999; border-collapse: collapse; padding: 4px 10px; }
+    </style>
+</head>
+<body>
+    <h1>1. 변수 출력</h1>
+    {# 문제 : shop, owner 의 name 과 phone, 올해(2026) 기준 영업 연수(2026 - open_year), menus 의 첫 번째 메뉴 #}
+    {# [정답] 가게 : fastapi cafe / 사장 : 김사장 (010-1234-5678) / 영업 6년째 / 대표 메뉴 : 아메리카노 #}
+    <p>가게 : {# TODO #}</p>
+    <p>가게 : {{shop}}</p>
+    <p>사장 : {# TODO : owner 의 name #} ({# TODO : owner 의 phone #}) </p>
+    <p>사장 : {{owner["name"]}} ({{owner["phone"]}})</p>    
+    <p>영업 {# TODO : 2026 - open_year #}년째</p>
+    <p>영업 {{2026 - open_year}}년째</p>
+    <p>대표 메뉴 : {# TODO : menus 의 첫 번째 #}</p>
+    <p>대표 메뉴 : {{menus[0]}}</p>
+
+    <h1>2. 필터</h1>
+    {# 문제 : upper, title, length, join, last, int, format, default(..., true) #}
+    {# [정답] FASTAPI CAFE / Fastapi Cafe / 메뉴 3개 / 아메리카노, 카페라테, 녹차 / 녹차 / 1234567 / 1,234,567원 / 공지 없음 #}
+    <ul>
+        <li>대문자 : {# TODO : shop 을 대문자로 #}</li>
+        <li>대문자 : {{ shop | upper}}</li>
+        <li>단어 첫 글자만 대문자 : {# TODO : shop 에 title 필터 #}</li>
+        <li>단어 첫 글자만 대문자 : {{ shop | title }}</li>
+        <li>메뉴 수 : {# TODO : menus 의 개수 #}개</li>
+        <li>메뉴 수 : {{ menus | length }}개</li>
+        <li>메뉴 목록 : {# TODO : menus 를 ", " 로 이어 붙이기 #}</li>
+        <li>메뉴 목록 : {{ menus | join(", ") }}</li>
+        <li>마지막 메뉴 : {# TODO : menus 의 마지막 #}</li>
+        <li>마지막 메뉴 : {{ menus | last }}</li>
+        <li>매출(정수) :  {# TODO : sales 를 정수로 #}</li>
+        <li>매출(정수) : {{ sales | int }}</li>
+        <li>매출(쉼표) : {# TODO : "{:,}원".format( ... ) 사용 #}</li>
+        <li>매출(쉼표) : {{"{:,}원".format(sales | int)}}</li>
+        <li>공지 : {# TODO : notice 가 None 이면 "공지 없음" #}</li>
+        <li>공지 : {{notice | default("공지 없음", true) }}</li>
+    </ul>
+
+    <h1>3. if 문</h1>
+    {# 문제 : member 가 True 면 "회원님 반갑습니다", 아니면 "회원 가입하고 할인 받으세요"
+            point 가 3000 이상 골드, 1000 이상 실버, 그 밖에는 일반 (if ~ elif ~ else) #}
+    {# [정답] http://127.0.0.1:8000 → 회원 가입하고 할인 받으세요 / http://127.0.0.1:8000?member=true → 회원님 반갑습니다 / 등급 : 실버 #}
+    {# TODO : member 로 if ~ else #}
+    {% if member %}
+        <p>회원님 반갑습니다</p>
+    {% else %}
+        <p>회원 가입하고 할인 받으세요</p>
+    {% endif %}
+    <p>등급 : {# TODO : point 로 if ~ elif ~ else #}</p>
+    <p>등급 : {# TODO : point 로 if ~ elif ~ else #}
+        {% if point >= 3000 %}
+            골드
+        {% elif point >= 1000 %}
+            실버
+        {% else %}
+            일반
+        {% endif %}
+    </p>
+
+    <h1>4. for 문</h1>
+    {# 문제 : products 를 표로 출력. 번호는 loop.index
+            재고가 0 이면 상태 칸에 "품절"(class="soldout"), 아니면 "판매중" (한 줄 if) #}
+    {# [정답] 1 아메리카노 4500 판매중 / 2 카페라테 5000 품절(빨간 글씨) / 3 녹차 4000 판매중 #}
+    <table>
+        <tr><th>번호</th><th>메뉴</th><th>가격</th><th>상태</th></tr>
+        {# TODO : for 문으로 tr 만들기 #}
+        {% for product in products %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td class="{{ 'soldout' if product.stock == 0 }}">
+                {{ "품절" if product.stock == 0 else "판매중" }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h1>5. loop 변수</h1>
+    {# 문제 : menus 를 반복하면서 첫 번째에는 "(추천)", 마지막에는 "(신메뉴)" 붙이기 #}
+    {# [정답] 아메리카노 (추천) / 카페라테 / 녹차 (신메뉴) #}
+    <ul>
+        {# TODO #}
+        {% for menu in menus %}
+            <li>{{ menu }}
+                {% if loop.first %}(추천){% endif %}
+                {% if loop.last %}(신메뉴){% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h1>6. 빈 리스트 : for ~ else</h1>
+    {# 문제 : reviews 를 출력하고, 비어 있으면 "아직 리뷰가 없습니다" #}
+    {# [정답] 아직 리뷰가 없습니다 #}
+    <ul>
+        {% for r in reviews %}
+        <li>{{ r }}</li>
+        {# TODO : 비어 있을 때 #}
+        {% else %}
+        <li>아직 리뷰가 없습니다</li>
+        {% endfor %}
+    </ul>
+
+    <h1>7. 딕셔너리 반복</h1>
+    {# 문제 : hours 의 키와 값을 "평일 : 08:00 ~ 22:00" 모양으로 출력 (items()) #}
+    {# [정답] 평일 : 08:00 ~ 22:00 / 주말 : 10:00 ~ 20:00 #}
+    <ul>
+        {# TODO #}
+        {% for key, value in hours.items() %}
+            <li>{{key}} : {{value}}</li>
+        {% endfor %}
+    </ul>
+
+    <h1>8. 변수 만들기 : set</h1>
+    {# 문제 : products 의 price 합계를 total 로 만들고, 평균 가격(정수)도 출력
+            (sum(attribute="price"), length, int) #}
+    {# [정답] 가격 합계 13500원, 평균 4500원 #}
+    {# TODO : set 으로 total 만들기 #}
+    <p>가격 합계 {# TODO #}원, 평균 {# TODO #}원</p>
+    {% set total = products | sum(attribute="price")%}
+    <p>가격 합계 {{total}}원, 평균 {{ (total/(products | length)) | int }}원</p>
+</body>
+</html>
