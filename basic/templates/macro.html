@@ -1,0 +1,20 @@
+
+{# macro(매크로) {% macro 이름(매개변수) %}{% endmacro %} -> {{이름(값)}} 호출 #}
+
+{% macro product_card(product) %}
+<div class="card">
+    <h3>{{product.name}}</h3>
+    <p>{{product.price}}</p>
+    {% if product.soldout %}
+        <span class="soldout">품절</span>
+    {% else %}
+        {# <button>장바구니담기</button> #}
+        {{m_button("장바구니담기")}}
+    {% endif %}
+</div>
+
+{% endmacro %}
+
+{% macro m_button(text, color="blue") %}
+    <button style="background-color: {{color}}; color:white">{{text}}</button>
+{% endmacro %}

@@ -33,6 +33,6 @@ def index(request:Request):
 
 # jinja 문법
 #   {{ ... }} 값 출력 (변수, 계산식, 함수)
-#   {% ... %} 문법 (if, for, mecro, block)
+#   {% ... %} 문법 (if, for, macro, block)
 #   {# ... #} 주석
 

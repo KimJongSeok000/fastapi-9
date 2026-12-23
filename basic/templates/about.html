@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}
+    소개 - about
+{% endblock %}
+
+{% block content %}
+    <h2>about.html</h2>
+    <div>
+        {% for item in team %}
+            <p>{{item}}</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block footer %}
+    {{ super() }}   {# super() : 부모 템플릿 block 내용 그대로 사용 #}
+    <h3>about.html에서 새팅한 footer</h3>
+{% endblock %}

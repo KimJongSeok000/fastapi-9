@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "macro.html" import product_card, m_button %}
+
+{% block title %}
+    홈 - home
+{% endblock %}
+
+{% block content %}
+    <h2>home.html</h2>
+
+    <div>
+
+        {% for product in products %}
+            {# <p>{{product.name}}</p>
+            <p>{{product.price}}</p>
+            <p>{{product.soldout}}</p> #}
+
+            {{product_card(product)}}
+
+        {% endfor %}
+
+    </div>
+
+    <div>
+        {{m_button("주문", color="green")}}
+    </div>
+{% endblock %}
