@@ -1,0 +1,17 @@
+body {
+    background: #f5f7fb;
+}
+
+h1 a {
+    font-weight: bold;
+    color: #3b5bdb !important;
+}
+
+.list-group-item:hover {
+    background: #e7f0ff;
+}
+
+.logo {
+    width: 40px;
+    margin-right: 8px;
+}
