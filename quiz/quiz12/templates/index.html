@@ -1,0 +1,28 @@
+{# 문제3 TODO
+   - base.html 상속 (extends), macros.html 에서 movie_card 가져오기 (from ... import)
+   - title block, h1 : genre 가 있으면 "액션 영화", 없으면 "영화"
+   - movie_card 로 영화 목록 출력, 영화가 없으면 "영화가 없습니다" (for ~ else)
+   - 맨 아래 평균 평점 (소수점 1자리) #}
+
+{% extends "base.html" %}
+{% from "macros.html" import movie_card %}
+
+{% block title %}
+   {{genre if genre}} 영화
+{% endblock %}
+
+{% block content %}
+   <h1>{{genre if genre}} 영화</h1>
+   <div>
+   {% for movie in movies %}
+      {{ movie_card(movie) }}
+   {% else %}
+      <p>영화가 없습니다</p>
+   {% endfor %}
+   </div>
+
+   {% if movies %}
+   <p>평균 평점 : {{ ( (movies | sum(attribute="rating")) / (movies | length)) | round(1) }}</p>
+   {% endif%}
+
+{% endblock %}

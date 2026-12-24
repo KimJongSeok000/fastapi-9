@@ -1,0 +1,18 @@
+{# 문제2 TODO : movie_card(movie) 매크로
+   - 제목(상세 페이지 /movies/{id} 링크), 장르, 평점, 개봉 연도 표시
+   - 평점 9.0 이상이면 <span class="tag">추천</span>
+   - 개봉 연도 2020 이후면 <span class="tag">최신</span>
+   - 카드 전체는 <div class="card"> ... </div> 로 감싸기 #}
+
+{% macro movie_card(movie) %}
+<div class="card">
+   <h3><a href="/movies/{{movie.id}}">{{movie.title}}</a></h3>
+   {% if movie.rating >= 9.0 %}
+      <span class="tag">추천</span>
+   {% endif %}
+   {% if movie.year >= 2020 %}
+      <span class="tag">최신</span>
+   {% endif %}
+   <p>장르 : {{movie.genre}} 평점 : {{movie.rating}} 개봉 연도 : {{movie.year}}</p>
+</div>
+{% endmacro %}

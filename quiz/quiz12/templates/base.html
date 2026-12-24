@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    {# 문제1 TODO : title 을 block 으로 만들기 (기본값 "영화 목록") #}
+    <title>{% block title %}영화 목록{% endblock %}</title>
+    {# 아래 스타일은 그대로 사용하세요 (.card : 영화 카드, .tag : 추천/최신 표시) #}
+    <style>
+        .card { border: 1px solid #ccc; padding: 6px 14px; margin: 8px 0; width: 320px; }
+        .tag { background: orange; color: white; padding: 0 6px; margin-left: 4px; font-size: 12px; }
+        nav a { margin-right: 10px; }
+    </style>
+</head>
+<body>
+    {# 문제1 TODO : 상단 메뉴 (전체 → /, 액션 → /?genre=액션, 드라마 → /?genre=드라마) #}
+    <nav>
+        <a href="/">전체</a>
+        <a href="/?genre=액션">액션</a>
+        <a href="/?genre=드라마">드라마</a>
+    </nav>
+
+    <hr>
+
+    {# 문제1 TODO : 본문 content block #}
+    {% block content %}{% endblock %}
+</body>
+</html>

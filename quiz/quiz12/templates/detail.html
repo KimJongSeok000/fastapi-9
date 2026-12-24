@@ -1,0 +1,20 @@
+{# 문제4 TODO
+   - base.html 상속, title block 에 영화 제목
+   - 제목은 upper 필터
+   - 장르, 개봉 연도, 평점
+   - 출연 배우는 join 필터로 ", " 연결
+   - 줄거리는 30글자까지만 (truncate)
+   - "목록으로" 링크 (/) #}
+
+{% extends "base.html" %}
+{% block title %}{{movie.title}}{% endblock %}
+
+{% block content %}
+   <h2>{{ movie.title | upper }}</h2>
+   <p>장르 : {{ movie.genre }}</p>
+   <p>개봉 연도 : {{ movie.year }}</p>
+   <p>평점 : {{ movie.rating }}</p>
+   <p>출현배우 : {{ movie.actors | join(", ")}}</p>
+   <p>줄거리 : {{ movie.story | truncate(30) }}</p>
+   <a href="/">목록으로</a>
+{% endblock %}
