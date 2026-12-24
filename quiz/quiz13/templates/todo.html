@@ -1,0 +1,54 @@
+{% extends "home.html" %}
+
+{% block todo_container %}
+<main class="container">
+    <section>
+        {# action 을 생략하면 지금 주소(/todo)로, method="post" → POST /todo 요청 #}
+        <form method="post" action="/todo">
+            <div class="input-group mb-3">
+                <input class="form-control" name="item" placeholder="할 일을 입력하세요" type="text" required>
+                <button class="btn btn-outline-primary" type="submit">Add Todo</button>
+            </div>
+        </form>
+    </section>
+
+    {% if todo %}
+    {# 단건 조회 : GET /todo/{todo_id} #}
+    <article class="card p-3">
+        <h4>Todo ID: {{ todo.id }}</h4>
+        <p><strong>Item: {{ todo.item }}</strong></p>
+        <a href="/todo">목록으로</a>
+    </article>
+    {% else %}
+    {# 목록 : GET /todo, POST /todo #}
+    <section>
+        <h2 class="text-center">Todos</h2>
+        <h3>전체 : {{total_count}} / 완료 : {{done_count}} / 남은 할 일 : {{todo_count}}</h3>
+        <h4>
+        <a href="/todo">전체</a>
+        <a href="/todo?filter=done">완료</a>
+        <a href="/todo?filter=todo">남은 할 일</a>        
+        </h4>
+        <div class="card">
+            <ul class="list-group list-group-flush">
+                {% for todo in todos %}
+                <li class="list-group-item d-flex">
+                    <span class="{{ 'text-decoration-line-through' if todo.done }}"> <!-- 문제3 -->
+                    {{ loop.index }}. <a href="/todo/{{ todo.id }}">{{ todo.item }}</a>
+                    </span>
+                    <form method="post" action="/todo/{{ todo.id }}/done">
+                        <button class="btn btn-outline-primary">{{ "취소" if todo.done else "완료 "}}</button> <!-- 문제3 -->
+                    </form>
+                    <form method="post" action="/todo/{{ todo.id }}/delete">
+                        <button class="btn btn-outline-danger">삭제</button> <!-- 문제4 -->
+                    </form>
+                </li>
+                {% else %}
+                <li class="list-group-item">할 일이 없습니다</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}
