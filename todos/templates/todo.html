@@ -1,0 +1,40 @@
+{% extends "home.html" %}
+
+{% block todo_container %}
+<main class="container">
+    <section>
+        {# action 을 생략하면 지금 주소(/todo)로, method="post" → POST /todo 요청 #}
+        <form method="post" action="/todo">
+            <div class="input-group mb-3">
+                <input class="form-control" name="item" placeholder="할 일을 입력하세요" type="text" required>
+                <button class="btn btn-outline-primary" type="submit">Add Todo</button>
+            </div>
+        </form>
+    </section>
+
+    {% if todo %}
+    {# 단건 조회 : GET /todo/{todo_id} #}
+    <article class="card p-3">
+        <h4>Todo ID: {{ todo.id }}</h4>
+        <p><strong>Item: {{ todo.item }}</strong></p>
+        <a href="/todo">목록으로</a>
+    </article>
+    {% else %}
+    {# 목록 : GET /todo, POST /todo #}
+    <section>
+        <h2 class="text-center">Todos</h2>
+        <div class="card">
+            <ul class="list-group list-group-flush">
+                {% for todo in todos %}
+                <li class="list-group-item">
+                    {{ loop.index }}. <a href="/todo/{{ todo.id }}">{{ todo.item }}</a>
+                </li>
+                {% else %}
+                <li class="list-group-item">할 일이 없습니다</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}
