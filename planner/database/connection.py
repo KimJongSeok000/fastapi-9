@@ -9,7 +9,7 @@ from sqlmodel import Session, create_engine, text
 class Settings(BaseSettings):
     # .env 파일 기반으로 환경변수 활용
     # 초기 설정값 셋팅
-    DATABASE_URL="postgresql+psycopg://postgres:1234@localhost:5432/practice"
+    DATABASE_URL:str="postgresql+psycopg://postgres:1234@localhost:5432/practice"
 
     model_config = SettingsConfigDict(env_file=".env")
     # .env 파일 참고해서 값 세팅
