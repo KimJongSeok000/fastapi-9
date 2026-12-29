@@ -4,15 +4,30 @@
 
 from pydantic import BaseModel
 
+from sqlmodel import SQLModel
 
-class Event(BaseModel):
-    id: int
+# ORM 연동
+# text Query 작성 연동
+
+# SQLModel   -   BaseModel을 상속받음
+
+
+class EventBase(SQLModel):
     title: str              # 이벤트 제목
     image: str              # 이미지 주소
     description: str        # 설명
     tags: list[str]         # 태그 목록
     location: str           # 장소 (온라인이면 Google Meet, Zoom ...)
 
+# id 없는 공통필드 -> EventBase
+
+# 공통필드 + id -> DB event 테이블의 한 행
+# class Event(EventBase, table=True):
+class Event(EventBase):
+    id: int
+
+# 웹 생성 요청 바디
+class EventCreate(EventBase):
     model_config = {
         "json_schema_extra": {
             "examples": [
@@ -27,3 +42,22 @@ class Event(BaseModel):
             ]
         }
     }
+
+# 수정 요청 바디 모델
+class EventUpdate(SQLModel):
+    title: str | None = None
+    image: str | None = None
+    description: str | None = None
+    tags: list[str] | None = None
+    location: str | None = None
+
+    model_config = {
+        "json_schema_extra": {
+            "examples": [
+                {
+                    "title": "title 수정",
+                }
+            ]
+        }
+    }
+    
