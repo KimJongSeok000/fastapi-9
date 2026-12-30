@@ -38,3 +38,18 @@ class UserSignIn(SQLModel):
         }
     }
 
+# ## 문제4) 회원 목록 (비밀번호 숨기기)
+# - models/users.py 에 `UserOut` (id, email) 모델
+# - `GET /user/` : `SELECT id, email FROM users` → `list[UserOut]`
+# (ORM 버전은 전부 읽고 응답 모델이 걸렀지만, SQL 은 처음부터 필요한 컬럼만)
+class UserOut(SQLModel):
+    id: int
+    email: str
+
+## 문제5) 이벤트 수 통계
+# `GET /user/stats` : 회원별 이벤트 수 `[{"email": "a@b.com", "count": 2}, ...]`
+# - 이벤트가 없는 회원도 0 으로 나오게 `LEFT JOIN` + `GROUP BY` (문제1 의 3번 SQL)
+# - 응답 모델 `UserStat` (email, count)
+class UserStat(SQLModel):
+    email: str
+    count: int

@@ -14,10 +14,42 @@ def to_json(tags: list[str]) -> str:
     return json.dumps(tags, ensure_ascii=False)    # 한글사용
 
 # event 전체조회
-def get_events(session:Session) -> list[Event]:
-    rows = session.exec(text(f'SELECT {EVENT_COLUMNS} FROM event ORDER BY id')).mappings().all()
+def get_events(session:Session, location:str | None = None, skip:int = 0, limit:int = 10) -> list[Event]:
+    sql = f'SELECT {EVENT_COLUMNS} FROM event '
+    params:dict = {"skip":skip, "limit":limit, "location":location}
+    if location is not None:
+        sql += " WHERE location = :location "
+        params["location"] = location   # params dict key value 추가
+
+    sql += " ORDER BY id OFFSET :skip LIMIT :limit"
+
+    rows = session.exec(text(sql), params=params).mappings().all()
+
     result = [Event.model_validate(row) for row in rows]
     return result
+
+# ## 문제2) 이벤트 목록 필터
+# `GET /event/?location=Zoom&skip=0&limit=10`
+# - `queries/events.py` 의 `get_events(session, location, skip, limit)` 를 SQL 로
+# - location(생략 가능) 이 있을 때만 `WHERE location = :location` 을 붙인다
+# - `ORDER BY id OFFSET :skip LIMIT :limit` (라우트에서 limit 1~100 검증 : `Query(ge=1, le=100)`)
+# - 힌트 : SQL 문자열은 조건에 따라 이어 붙이되, **값은 항상 `:이름` + params dict** 로
+
+
+def search_events(session:Session, keyword:str) -> list[Event]:
+    rows = session.exec(text(f"SELECT {EVENT_COLUMNS} FROM event WHERE title LIKE '%' || :keyword || '%' ORDER BY id"),
+                            params={"keyword":keyword}).mappings().all()
+    # rows = session.exec(text(f'SELECT {EVENT_COLUMNS} FROM event WHERE title LIKE :keyword ORDER BY id'),
+    #                             params={"keyword":f'%{keyword}%'}).mappings().all()
+
+    result = [Event.model_validate(row) for row in rows]
+    return result
+
+## 문제3) 제목 검색
+# `GET /event/search?keyword=Fast` : 제목에 keyword 가 들어간 이벤트
+# - `WHERE title LIKE '%' || :keyword || '%'` (또는 값 쪽에서 `f"%{keyword}%"`)
+# - `/event/{id}` 보다 먼저 등록 (아니면 "search" 를 id 로 읽으려다 422)
+
 
 # 사용자 id 기반으로 보유한 이벤트 목록 조회
 def get_events_by_creator_id(session:Session, creator_id:int) -> list[Event]:
