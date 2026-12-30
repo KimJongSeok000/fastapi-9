@@ -13,5 +13,7 @@ CREATE TABLE IF NOT EXISTS event (
     image       VARCHAR NOT NULL,
     description VARCHAR NOT NULL,
     tags        JSON,                           -- ["python", "fastapi"] 리스트를 JSON 으로
-    location    VARCHAR NOT NULL
+    location    VARCHAR NOT NULL,
+    creator_id  INTEGER REFERENCES users (id)
 );
+-- 사용자 1명 -> 이벤트 N개     1:N 관계

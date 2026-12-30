@@ -13,6 +13,7 @@ from models.events import Event, EventCreate, EventUpdate
 from sqlmodel import Session
 from database.connection import get_session
 from repositories import events as event_reposirory
+from repositories import users as user_reposirory
 from typing import Annotated
 
 event_router = APIRouter()
@@ -41,6 +42,10 @@ def get_event(id:int, session: SessionDep) -> Event:
     
 @event_router.post("/new", status_code=status.HTTP_201_CREATED)
 def create_event(event: EventCreate, session: SessionDep) -> dict:
+    # event 등록시 creator_id는 users 테이블에 존재하는 사용자pk 검증 후 저장 가능
+    if event.creator_id is not None and user_reposirory.get_user(session, event.creator_id) is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
+                                detail="사용자가 존재하지 않습니다")
     new_event = event_reposirory.create_event(session, event)
     return {"message":"이벤트 등록 성공", "new_event_id":new_event.id}
 

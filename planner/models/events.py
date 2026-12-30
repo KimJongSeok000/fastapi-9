@@ -25,9 +25,13 @@ class EventBase(SQLModel):
 # class Event(EventBase, table=True):
 class Event(EventBase):
     id: int
+    creator_id: int | None = None
+
 
 # 웹 생성 요청 바디
 class EventCreate(EventBase):
+    creator_id: int | None = None   # 추후에는 입력말고 자동지정. 임시사용
+
     model_config = {
         "json_schema_extra": {
             "examples": [
