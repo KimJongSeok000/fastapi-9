@@ -10,3 +10,9 @@ requests==2.34.2
 sqlmodel==0.0.50
 psycopg[binary]==3.3.9
 pydantic-settings==2.16.3
+
+# 세선 로그인 처리 쿠키 서명
+itsdangerous==2.2.0
+
+# 비밀번호 암호화 처리
+pwdlib[bcrypt]==0.3.1

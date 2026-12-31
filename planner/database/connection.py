@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     # .env 파일 기반으로 환경변수 활용
     # 초기 설정값 셋팅
     DATABASE_URL:str="postgresql+psycopg://postgres:1234@localhost:5432/practice"
+    SESSION_SECRET_KEY:str="change-this-session-secret-key-0123456789abcdef"
+    DB_ECHO:bool=True
 
     model_config = SettingsConfigDict(env_file=".env")
     # .env 파일 참고해서 값 세팅
@@ -17,7 +19,7 @@ class Settings(BaseSettings):
 settings = Settings()
 
                         # settings 설정된 DB 접근경로
-engine_url = create_engine(settings.DATABASE_URL, echo=True)
+engine_url = create_engine(settings.DATABASE_URL, echo=settings.DB_ECHO)
 
 # 외부에서 engine을 가져가서 개별적으로 세션을 만들어서 사용이 아니라
 # 요청이 오면 세션을 만들어서 넘겨주고, 응답후 닫기
