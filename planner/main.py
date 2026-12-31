@@ -23,7 +23,7 @@ app.include_router(user_router, prefix="/user", tags=["User"])
 app.include_router(event_router, prefix="/event", tags=["Event"])
 
 
-
+# register_exception_handlers(app)
 # 하위 라우트 등록  (routes 폴더 ...)
 
 
