@@ -43,3 +43,17 @@ def get_login_user(request:Request, session:Annotated[Session, Depends(get_sessi
     if user is None:    # 로그인 세션에 저장해놨는데 그 사이에 탈퇴해서 삭제됨
         request.session.clear()
     return user
+
+LoginUserDep = Annotated[User | None, Depends(get_login_user)]
+
+# 로그인이 필요한데, 로그인이 안되어있다는 오류
+class LoginRequiredError(Exception):
+    def __init__(self, url:str):
+        self.url = url 
+
+def login_required(request:Request, user:LoginUserDep) -> User:
+    if user is None:
+        raise LoginRequiredError(request.url.path)
+    return user
+
+RequiredUserDep = Annotated[User, Depends(login_required)]
