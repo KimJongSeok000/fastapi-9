@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+    <h1>mypage</h1>
+    <p>{{user.email}} 님의 마이페이지</p>
+    <p>이벤트 갯수 : {{ events | length }}</p>
+    {% for event in events %}
+        <p>{{event.title}}</p>
+    {% else %}
+        <p>이벤트가 없습니다.</p>
+    {% endfor %}
+{% endblock %}

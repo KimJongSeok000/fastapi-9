@@ -11,8 +11,16 @@
 <body>
     <div>
         <a href="/">플래너 메인</a>
-        <a href="/user/login">로그인</a>
-        <a href="/user/signup">회원가입</a>
+
+        {% if request.session.get("user_id") %}
+            <a href="/user/mypage">마이페이지</a>
+            <form method="post" action="/user/logout">
+                <button type="submit">로그아웃</button>
+            </form>
+        {% else %}
+            <a href="/user/login">로그인</a>
+            <a href="/user/signup">회원가입</a>
+        {% endif %}
     </div>
 
     {% block content %}
