@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<h1>로그인</h1>
+{% if error %}<p class="error-msg">{{ error }}</p>{% endif %}
+<form method="post" action="/user/login">
+    <label>이메일 <input type="email" name="email" value="{{ email }}" required></label>
+    <label>비밀번호 <input type="password" name="password" required></label>
+    <button type="submit">로그인</button>
+</form>
+<p>계정이 없으면 <a href="/user/signup">회원가입</a></p>
+{% endblock %}

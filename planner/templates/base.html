@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}플래너{% endblock %}</title>
+    <style>
+        .error-msg {color: red;}
+    </style>
+</head>
+<body>
+    <div>
+        <a href="/">플래너 메인</a>
+        <a href="/user/login">로그인</a>
+        <a href="/user/signup">회원가입</a>
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>
